@@ -29,7 +29,7 @@ Súbor potrebujete vytvoriť len v prípade, ak chcete zmeniť [východzie hodno
 > FPS = 100
 > ShowInfo = true
 > Fullscreen = false
-> ExitOnClose = false
+> OnClose = hide
 > ```
 Táto sekcia slúži na nastavenie celej aplikácie / okna aplikácie. Jednotlivé parametre:
 * `Width`: šírka plátna v pixeloch.
@@ -40,7 +40,15 @@ Táto sekcia slúži na nastavenie celej aplikácie / okna aplikácie. Jednotliv
 * `ShowInfo`: zobrazí informáciu o fps a počte aktuálne vykresľovaných objektov v ľavom hornom rohu plátna. Možné hodnoty `true` alebo `false`.
 * `Fullscreen`: zobrazí okno na celú obrazovku. Možné hodnoty `true` alebo `false`.
 > __Upozornenie:__ Aj pri zobrazení okna na celú obrazovku bude mať okno stále rozmery, zadané pomocou `Width` a `Height`, tým pádom nieje potrebné prepočítavať rozmery objektov a ich pozície na základe veľkosti obrazovky.
-* `ExitOnClose`: Ukončí aplikáciu po stlačení "krížika". Možné hodnoty `true` alebo `false`. Odporúčame nastaviť na `true`.
+* `OnClose`: Definuje správanie aplikácie po zatvorení okna tlačidlom "X".
+Možné hodnoty: 
+
+| Hodnota            | Význam 
+|--------------------|-
+| `hide`             | Zatvorí okno, aplikácia stále beží, po zmene parametrov ľubovolného objektu sa okno zobrazí znovu. Východzia hodnota, princíp podobný ako v originálnych tvaroch.
+| `exit`             | Po zatvorení okna tlačidlom "X" sa aplikácia ukončí.
+| `nothing`          | Po stlačení tlačidla "X" sa nič nestane.
+| `send nazovSpravy` | Aplikácia sa po stlačení tlačidla "X" neukončí ani okno sa nezatvorí ale Manažér pošle správu, definovanú za voľbou `send`, v tomto prípade `nazovSpravy()`, ktorej úlohou je vyriešiť korektné ukončenie aplikácie.
 
 ## Sekcia `[Shapes]`
 > __Východzie hodnoty:__
